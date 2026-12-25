@@ -1,30 +1,32 @@
 # Realtime Key Changer
 
-Extensão de Chrome/Edge para tirar música no YouTube:
+A Chrome/Edge extension for learning songs on YouTube:
 
-- **Mudança de tom em tempo real** (±12 semitons, com ajuste fino em cents), sem alterar a velocidade e sem baixar o vídeo.
-- **Loop A-B** para repetir um trecho.
-- **Acordes na tela** (experimental): detecta acordes maiores e menores do áudio que está tocando.
+- **Real-time pitch shifting** (±12 semitones, with fine tuning in cents), without changing the speed and without downloading the video.
+- **A-B loop** to repeat a section.
+- **On-screen chords** (experimental): detects major and minor chords from the audio that is playing.
 
-## Instalação
+All audio is processed locally in the browser. The extension's interface is in Portuguese.
 
-1. Abra `chrome://extensions` (ou `edge://extensions`).
-2. Ative o **Modo do desenvolvedor**.
-3. Clique em **Carregar sem compactação** e escolha esta pasta.
-4. Abra ou recarregue um vídeo do YouTube e clique no ícone da extensão.
+## Installation
 
-## Atalhos do loop (na página do vídeo)
+1. Open `chrome://extensions` (or `edge://extensions`).
+2. Turn on **Developer mode**.
+3. Click **Load unpacked** and select this folder.
+4. Open or reload a YouTube video and click the extension icon.
 
-| Tecla | Ação |
-| ----- | ---- |
-| `[` | Marca o início do trecho |
-| `]` | Marca o fim e começa a repetir |
-| `\` | Liga/desliga o loop |
+## Loop shortcuts (on the video page)
 
-## Arquivos
+| Key | Action |
+| --- | ------ |
+| `[` | Mark the start of the section |
+| `]` | Mark the end and start repeating |
+| `\` | Turn the loop on/off |
 
-- `shifter.js` — pitch shifter (WSOLA + reamostragem), roda em AudioWorklet.
-- `chords.js` — cromagrama e comparação com tríades maiores/menores.
-- `content.js` — liga o áudio do vídeo ao shifter e ao detector de acordes.
-- `loop.js` — loop A-B e atalhos.
-- `popup.html` / `popup.js` — interface da extensão.
+## Files
+
+- `shifter.js` — pitch shifter (WSOLA + resampling), runs in an AudioWorklet.
+- `chords.js` — chromagram and matching against major/minor triads.
+- `content.js` — connects the video's audio to the shifter and the chord detector.
+- `loop.js` — A-B loop and shortcuts.
+- `popup.html` / `popup.js` — the extension's interface.
