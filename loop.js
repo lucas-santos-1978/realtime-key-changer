@@ -133,8 +133,8 @@
   }
 
   function describe() {
-    if (loop.a === null && loop.b === null) return 'Loop: sem trecho marcado';
-    return `Loop ${loop.on ? 'ligado' : 'desligado'}: ${fmt(loop.a)} → ${fmt(loop.b)}`;
+    if (loop.a === null && loop.b === null) return chrome.i18n.getMessage('toastNoLoop');
+    return chrome.i18n.getMessage(loop.on ? 'toastLoopOn' : 'toastLoopOff', [fmt(loop.a), fmt(loop.b)]);
   }
 
   const KEYS = { '[': 'markA', ']': 'markB', '\\': 'toggle' };

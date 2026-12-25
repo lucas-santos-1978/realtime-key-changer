@@ -6,7 +6,7 @@ A Chrome/Edge extension for learning songs on YouTube:
 - **A-B loop** to repeat a section.
 - **On-screen chords** (experimental): detects major and minor chords from the audio that is playing.
 
-All audio is processed locally in the browser. The extension's interface is in Portuguese.
+All audio is processed locally in the browser. The interface is available in English and Brazilian Portuguese, following the browser's language.
 
 ## Installation
 
@@ -30,3 +30,9 @@ All audio is processed locally in the browser. The extension's interface is in P
 - `content.js` — connects the video's audio to the shifter and the chord detector.
 - `loop.js` — A-B loop and shortcuts.
 - `popup.html` / `popup.js` — the extension's interface.
+- `_locales/` — interface text in English (`en`) and Brazilian Portuguese (`pt_BR`).
+- `icons/` — extension icons.
+
+## License
+
+[MIT](LICENSE)

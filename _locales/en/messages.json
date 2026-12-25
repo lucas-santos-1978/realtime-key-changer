@@ -1,0 +1,32 @@
+{
+  "extName": { "message": "Realtime Key Changer" },
+  "extDescription": {
+    "message": "Change the key of YouTube videos in real time, loop a section and see the chords while you learn a song."
+  },
+  "pitchTitle": { "message": "Video pitch" },
+  "enabled": { "message": "on" },
+  "semitoneDown": { "message": "One semitone down" },
+  "semitoneUp": { "message": "One semitone up" },
+  "semitone": { "message": "semitone" },
+  "semitones": { "message": "semitones" },
+  "fineTuning": { "message": "Fine tuning" },
+  "reset": { "message": "Back to original" },
+  "showChords": { "message": "Show chords on the video" },
+  "experimental": { "message": "experimental" },
+  "loopTitle": { "message": "Section loop" },
+  "repeat": { "message": "repeat" },
+  "loopStart": { "message": "Start" },
+  "loopEnd": { "message": "End" },
+  "mark": { "message": "Mark" },
+  "nudgeEarlier": { "message": "0.5 s earlier" },
+  "nudgeLater": { "message": "0.5 s later" },
+  "clearLoop": { "message": "Clear loop" },
+  "shortcutsHint": { "message": "Shortcuts on the page:" },
+  "shortcutStart": { "message": "start" },
+  "shortcutEnd": { "message": "end" },
+  "shortcutToggle": { "message": "on/off" },
+  "noVideo": { "message": "Open a YouTube video in this tab to use the loop." },
+  "toastNoLoop": { "message": "Loop: no section marked" },
+  "toastLoopOn": { "message": "Loop on: $1 → $2" },
+  "toastLoopOff": { "message": "Loop off: $1 → $2" }
+}

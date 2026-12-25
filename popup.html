@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html>
   <head>
     <meta charset="utf-8" />
     <title>Realtime Key Changer</title>
@@ -143,59 +143,63 @@
   </head>
   <body>
     <h1>
-      Tom do vídeo
-      <label><input type="checkbox" id="enabled" /> ligado</label>
+      <span data-i18n="pitchTitle"></span>
+      <label><input type="checkbox" id="enabled" /> <span data-i18n="enabled"></span></label>
     </h1>
 
     <div class="stepper">
-      <button id="down" title="Meio tom abaixo">−</button>
+      <button id="down" data-i18n-title="semitoneDown">−</button>
       <div id="value">0</div>
-      <button id="up" title="Meio tom acima">+</button>
+      <button id="up" data-i18n-title="semitoneUp">+</button>
     </div>
-    <div id="unit">semitons</div>
+    <div id="unit"></div>
 
     <div class="fine">
       <label class="row" for="cents">
-        <span>Afinação fina</span>
+        <span data-i18n="fineTuning"></span>
         <span id="centsLabel">0 cents</span>
       </label>
       <input type="range" id="cents" min="-50" max="50" step="1" />
     </div>
 
     <footer>
-      <button id="reset">Voltar ao original</button>
+      <button id="reset" data-i18n="reset"></button>
     </footer>
 
     <label class="option">
-      <input type="checkbox" id="chords" /> Mostrar acordes no vídeo
-      <span class="hint">experimental</span>
+      <input type="checkbox" id="chords" /> <span data-i18n="showChords"></span>
+      <span class="hint" data-i18n="experimental"></span>
     </label>
 
     <section id="loop" hidden>
       <h1>
-        Loop do trecho
-        <label><input type="checkbox" id="loopOn" /> repetir</label>
+        <span data-i18n="loopTitle"></span>
+        <label><input type="checkbox" id="loopOn" /> <span data-i18n="repeat"></span></label>
       </h1>
       <div class="point">
-        <span class="name">Início</span>
-        <button class="nudge" data-action="nudgeA" data-value="-0.5" title="0,5 s antes">−</button>
+        <span class="name" data-i18n="loopStart"></span>
+        <button class="nudge" data-action="nudgeA" data-value="-0.5" data-i18n-title="nudgeEarlier">−</button>
         <span class="time" id="timeA">–</span>
-        <button class="nudge" data-action="nudgeA" data-value="0.5" title="0,5 s depois">+</button>
-        <button class="mark" data-action="markA">Marcar</button>
+        <button class="nudge" data-action="nudgeA" data-value="0.5" data-i18n-title="nudgeLater">+</button>
+        <button class="mark" data-action="markA" data-i18n="mark"></button>
       </div>
       <div class="point">
-        <span class="name">Fim</span>
-        <button class="nudge" data-action="nudgeB" data-value="-0.5" title="0,5 s antes">−</button>
+        <span class="name" data-i18n="loopEnd"></span>
+        <button class="nudge" data-action="nudgeB" data-value="-0.5" data-i18n-title="nudgeEarlier">−</button>
         <span class="time" id="timeB">–</span>
-        <button class="nudge" data-action="nudgeB" data-value="0.5" title="0,5 s depois">+</button>
-        <button class="mark" data-action="markB">Marcar</button>
+        <button class="nudge" data-action="nudgeB" data-value="0.5" data-i18n-title="nudgeLater">+</button>
+        <button class="mark" data-action="markB" data-i18n="mark"></button>
       </div>
       <footer>
-        <button id="loopClear" class="link">Limpar loop</button>
+        <button id="loopClear" class="link" data-i18n="clearLoop"></button>
       </footer>
-      <p class="hint">Atalhos na página: <kbd>[</kbd> início · <kbd>]</kbd> fim · <kbd>\</kbd> liga/desliga</p>
+      <p class="hint">
+        <span data-i18n="shortcutsHint"></span>
+        <kbd>[</kbd> <span data-i18n="shortcutStart"></span> · <kbd>]</kbd> <span data-i18n="shortcutEnd"></span> ·
+        <kbd>\</kbd> <span data-i18n="shortcutToggle"></span>
+      </p>
     </section>
-    <p class="hint" id="noVideo" hidden>Abra um vídeo do YouTube nesta aba para usar o loop.</p>
+    <p class="hint" id="noVideo" data-i18n="noVideo" hidden></p>
 
     <script src="popup.js"></script>
   </body>

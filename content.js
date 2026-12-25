@@ -48,7 +48,7 @@
       )
       .catch((err) => {
         // Se a página bloquear o worklet, processa na thread principal.
-        console.warn('[Realtime Key Changer] AudioWorklet indisponível, usando fallback:', err);
+        console.warn('[Realtime Key Changer] AudioWorklet unavailable, using fallback:', err);
         return createScriptProcessor();
       })
       .then((node) => {
@@ -122,7 +122,7 @@
         sources.set(video, src);
         connect(src, r !== 1);
       } catch (err) {
-        console.warn('[Realtime Key Changer] não foi possível interceptar o vídeo:', err);
+        console.warn('[Realtime Key Changer] could not hook the video:', err);
       }
     }
 

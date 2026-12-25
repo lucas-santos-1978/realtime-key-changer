@@ -1,0 +1,32 @@
+{
+  "extName": { "message": "Realtime Key Changer" },
+  "extDescription": {
+    "message": "Mude o tom dos vídeos do YouTube em tempo real, repita um trecho em loop e veja os acordes enquanto tira uma música."
+  },
+  "pitchTitle": { "message": "Tom do vídeo" },
+  "enabled": { "message": "ligado" },
+  "semitoneDown": { "message": "Meio tom abaixo" },
+  "semitoneUp": { "message": "Meio tom acima" },
+  "semitone": { "message": "semitom" },
+  "semitones": { "message": "semitons" },
+  "fineTuning": { "message": "Afinação fina" },
+  "reset": { "message": "Voltar ao original" },
+  "showChords": { "message": "Mostrar acordes no vídeo" },
+  "experimental": { "message": "experimental" },
+  "loopTitle": { "message": "Loop do trecho" },
+  "repeat": { "message": "repetir" },
+  "loopStart": { "message": "Início" },
+  "loopEnd": { "message": "Fim" },
+  "mark": { "message": "Marcar" },
+  "nudgeEarlier": { "message": "0,5 s antes" },
+  "nudgeLater": { "message": "0,5 s depois" },
+  "clearLoop": { "message": "Limpar loop" },
+  "shortcutsHint": { "message": "Atalhos na página:" },
+  "shortcutStart": { "message": "início" },
+  "shortcutEnd": { "message": "fim" },
+  "shortcutToggle": { "message": "liga/desliga" },
+  "noVideo": { "message": "Abra um vídeo do YouTube nesta aba para usar o loop." },
+  "toastNoLoop": { "message": "Loop: sem trecho marcado" },
+  "toastLoopOn": { "message": "Loop ligado: $1 → $2" },
+  "toastLoopOff": { "message": "Loop desligado: $1 → $2" }
+}

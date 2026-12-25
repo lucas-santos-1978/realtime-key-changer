@@ -1,10 +1,16 @@
 const state = { semitones: 0, cents: 0, enabled: true, chords: false };
 const $ = (id) => document.getElementById(id);
+const t = (key, subs) => chrome.i18n.getMessage(key, subs);
+
+// Preenche os textos do popup no idioma do navegador (_locales).
+document.documentElement.lang = chrome.i18n.getUILanguage();
+document.querySelectorAll('[data-i18n]').forEach((el) => (el.textContent = t(el.dataset.i18n)));
+document.querySelectorAll('[data-i18n-title]').forEach((el) => (el.title = t(el.dataset.i18nTitle)));
 
 function render() {
   const s = state.semitones;
   $('value').textContent = s > 0 ? `+${s}` : String(s);
-  $('unit').textContent = Math.abs(s) === 1 ? 'semitom' : 'semitons';
+  $('unit').textContent = t(Math.abs(s) === 1 ? 'semitone' : 'semitones');
   $('cents').value = state.cents;
   $('centsLabel').textContent = `${state.cents > 0 ? '+' : ''}${state.cents} cents`;
   $('enabled').checked = state.enabled;
