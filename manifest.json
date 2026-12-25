@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Realtime Key Changer",
+  "version": "1.2.0",
+  "description": "Muda o tom (pitch) do áudio do YouTube em tempo real e repete trechos em loop.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Realtime Key Changer",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["shifter.js", "chords.js", "content.js", "loop.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["shifter.js"],
+      "matches": ["*://*.youtube.com/*"]
+    }
+  ]
+}

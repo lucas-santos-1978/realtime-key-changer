@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Realtime Key Changer</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --accent: #d9482b;
+      }
+      body {
+        width: 260px;
+        margin: 0;
+        padding: 16px;
+        font: 14px/1.4 system-ui, sans-serif;
+      }
+      h1 {
+        font-size: 14px;
+        margin: 0 0 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .stepper button {
+        width: 44px;
+        height: 44px;
+        font-size: 22px;
+        border-radius: 8px;
+        border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+      }
+      .stepper button:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      #value {
+        flex: 1;
+        text-align: center;
+        font-size: 28px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      #unit {
+        text-align: center;
+        opacity: 0.7;
+        margin: 2px 0 14px;
+      }
+      label.row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        opacity: 0.8;
+      }
+      input[type='range'] {
+        width: 100%;
+        accent-color: var(--accent);
+      }
+      footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 12px;
+      }
+      .option {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 14px;
+      }
+      .option .hint {
+        margin: 0 0 0 auto;
+      }
+      #loop {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+      }
+      .point {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+      .point .name {
+        width: 38px;
+        font-size: 12px;
+        opacity: 0.8;
+      }
+      .point .time {
+        flex: 1;
+        text-align: center;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .point button {
+        height: 28px;
+        border-radius: 6px;
+        border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+      }
+      .point button:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .point .nudge {
+        width: 28px;
+      }
+      .hint {
+        font-size: 11px;
+        opacity: 0.7;
+        margin: 10px 0 0;
+      }
+      kbd {
+        font: inherit;
+        padding: 0 4px;
+        border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+        border-radius: 4px;
+      }
+      #reset,
+      .link {
+        background: none;
+        border: none;
+        color: var(--accent);
+        cursor: pointer;
+        padding: 0;
+        font: inherit;
+      }
+      body.off .stepper,
+      body.off #unit,
+      body.off .fine {
+        opacity: 0.4;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>
+      Tom do vídeo
+      <label><input type="checkbox" id="enabled" /> ligado</label>
+    </h1>
+
+    <div class="stepper">
+      <button id="down" title="Meio tom abaixo">−</button>
+      <div id="value">0</div>
+      <button id="up" title="Meio tom acima">+</button>
+    </div>
+    <div id="unit">semitons</div>
+
+    <div class="fine">
+      <label class="row" for="cents">
+        <span>Afinação fina</span>
+        <span id="centsLabel">0 cents</span>
+      </label>
+      <input type="range" id="cents" min="-50" max="50" step="1" />
+    </div>
+
+    <footer>
+      <button id="reset">Voltar ao original</button>
+    </footer>
+
+    <label class="option">
+      <input type="checkbox" id="chords" /> Mostrar acordes no vídeo
+      <span class="hint">experimental</span>
+    </label>
+
+    <section id="loop" hidden>
+      <h1>
+        Loop do trecho
+        <label><input type="checkbox" id="loopOn" /> repetir</label>
+      </h1>
+      <div class="point">
+        <span class="name">Início</span>
+        <button class="nudge" data-action="nudgeA" data-value="-0.5" title="0,5 s antes">−</button>
+        <span class="time" id="timeA">–</span>
+        <button class="nudge" data-action="nudgeA" data-value="0.5" title="0,5 s depois">+</button>
+        <button class="mark" data-action="markA">Marcar</button>
+      </div>
+      <div class="point">
+        <span class="name">Fim</span>
+        <button class="nudge" data-action="nudgeB" data-value="-0.5" title="0,5 s antes">−</button>
+        <span class="time" id="timeB">–</span>
+        <button class="nudge" data-action="nudgeB" data-value="0.5" title="0,5 s depois">+</button>
+        <button class="mark" data-action="markB">Marcar</button>
+      </div>
+      <footer>
+        <button id="loopClear" class="link">Limpar loop</button>
+      </footer>
+      <p class="hint">Atalhos na página: <kbd>[</kbd> início · <kbd>]</kbd> fim · <kbd>\</kbd> liga/desliga</p>
+    </section>
+    <p class="hint" id="noVideo" hidden>Abra um vídeo do YouTube nesta aba para usar o loop.</p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
